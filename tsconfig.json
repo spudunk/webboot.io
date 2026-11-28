@@ -9,7 +9,7 @@
 		"skipLibCheck": true,
 		"sourceMap": true,
 		"strict": true,
-		"types": ["@cloudflare/workers-types/2023-07-01", "svelte"],
+		"types": ["@cloudflare/workers-types", "svelte"],
 		"moduleResolution": "bundler",
 		"module": "ESNext",
 		"target": "ESNext",

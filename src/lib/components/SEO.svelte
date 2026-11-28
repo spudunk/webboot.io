@@ -31,7 +31,7 @@
 		noFollow = false
 	}: Props = $props();
 
-	const robotsContent = `${noIndex ? 'noindex' : 'index'},${noFollow ? 'nofollow' : 'follow'}`;
+	const robotsContent = $derived(`${noIndex ? 'noindex' : 'index'},${noFollow ? 'nofollow' : 'follow'}`);
 </script>
 
 <svelte:head>

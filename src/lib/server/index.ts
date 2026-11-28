@@ -1,11 +1,6 @@
 // place files you want to import through the `$lib` alias in this folder.
-import { DKIMKEY, MCAPIKEY } from '$env/static/private';
+import { env } from '$env/dynamic/private';
 import { error } from '@sveltejs/kit';
-
-// Validate environment variables
-if (!DKIMKEY || !MCAPIKEY) {
-	throw new Error('Missing required environment variables for email configuration');
-}
 
 /**
  * Sends an email using MailChannels API
@@ -13,11 +8,17 @@ if (!DKIMKEY || !MCAPIKEY) {
  * @returns Promise<Response> The response from the MailChannels API
  */
 export const sendEmail = async (data: EmailData): Promise<Response> => {
+	if (!env.DKIMKEY || !env.MCAPIKEY) {
+		throw error(500, {
+			message: 'Email service not configured: missing DKIMKEY or MCAPIKEY environment variables'
+		});
+	}
+	
 	const response = await fetch('https://api.mailchannels.net/tx/v1/send', {
 		method: 'POST',
 		headers: {
 			'content-type': 'application/json',
-			'X-Api-Key': MCAPIKEY
+			'X-Api-Key': env.MCAPIKEY
 		},
 		body: JSON.stringify({
 			personalizations: [
@@ -25,7 +26,7 @@ export const sendEmail = async (data: EmailData): Promise<Response> => {
 					to: [{ email: data.to, name: '' }],
 					dkim_domain: 'webboot.io',
 					dkim_selector: 'mailchannels',
-					dkim_private_key: DKIMKEY
+					dkim_private_key: env.DKIMKEY
 				}
 			],
 			from: {

@@ -1,9 +1,4 @@
-import { DKIMKEY, MCAPIKEY } from '$env/static/private';
-
-// Validate environment variables
-if (!DKIMKEY || !MCAPIKEY) {
-	throw new Error('Missing required environment variables for email configuration');
-}
+import { env } from '$env/dynamic/private';
 
 // Types
 interface EmailOptions {
@@ -32,12 +27,17 @@ interface FollowUpData {
 export class EmailService {
 	// Core email sending functionality
 	private static async sendMail({ to, from, subject, textBody }: EmailOptions) {
+		if (!env.DKIMKEY || !env.MCAPIKEY) {
+			console.error('Missing required environment variables: DKIMKEY or MCAPIKEY');
+			return { ok: false, error: 'Email service not configured' };
+		}
+		
 		try {
 			const response = await fetch('https://api.mailchannels.net/tx/v1/send', {
 				method: 'POST',
 				headers: {
 					'content-type': 'application/json',
-					'X-Api-Key': MCAPIKEY
+					'X-Api-Key': env.MCAPIKEY
 				},
 				body: JSON.stringify({
 					personalizations: [
@@ -45,7 +45,7 @@ export class EmailService {
 							to: [{ email: to }],
 							dkim_domain: 'webboot.io',
 							dkim_selector: 'mailchannels',
-							dkim_private_key: DKIMKEY
+							dkim_private_key: env.DKIMKEY
 						}
 					],
 					from: { email: from },

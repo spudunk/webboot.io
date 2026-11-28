@@ -54,6 +54,8 @@ declare global {
 		interface Platform {
 			env: {
 				DB: D1Database;
+				DKIMKEY: string;
+				MCAPIKEY: string;
 			};
 		}
 		// interface Platform {}
@@ -70,6 +72,8 @@ declare global {
 		DB: D1Database;
 		FROM_EMAIL: string;
 		ADMIN_EMAIL: string;
+		DKIMKEY: string;
+		MCAPIKEY: string;
 	}
 }
 
